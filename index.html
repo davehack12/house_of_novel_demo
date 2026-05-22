@@ -1,0 +1,1430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>House of Nowel — Lagos Fashion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Syne:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+
+:root{
+  --black:#0A0A0A;
+  --off-black:#111111;
+  --charcoal:#1C1C1C;
+  --graphite:#2A2A2A;
+  --lime:#C8FF00;
+  --lime-dark:#A8D900;
+  --white:#FAFAFA;
+  --warm-white:#F5F0E8;
+  --grey:#888;
+  --mid:#444;
+  --red:#FF2D2D;
+  --sand:#D4C5A9;
+}
+
+html{scroll-behavior:smooth;}
+body{
+  background:var(--black);
+  color:var(--white);
+  font-family:'Syne',sans-serif;
+  font-weight:300;
+  overflow-x:hidden;
+  cursor:none;
+}
+
+/* CURSOR */
+.cur{width:12px;height:12px;background:var(--lime);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9999;transition:transform 0.1s,width 0.3s,height 0.3s;mix-blend-mode:difference;}
+.cur-ring{width:44px;height:44px;border:1px solid var(--lime);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9998;mix-blend-mode:difference;transition:transform 0.35s cubic-bezier(.25,.46,.45,.94);}
+body:hover .cur-ring{opacity:1;}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  padding:0 48px;height:68px;
+  display:flex;align-items:center;justify-content:space-between;
+  border-bottom:1px solid rgba(200,255,0,0.1);
+  background:rgba(10,10,10,0.92);
+  backdrop-filter:blur(20px);
+}
+.nav-logo{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:24px;
+  letter-spacing:0.12em;
+  color:var(--white);
+  text-decoration:none;
+  display:flex;align-items:center;gap:10px;
+}
+.nav-logo span{color:var(--lime);}
+.nav-links{display:flex;gap:36px;list-style:none;}
+.nav-links a{
+  font-size:11px;letter-spacing:0.18em;text-transform:uppercase;
+  color:var(--grey);text-decoration:none;
+  transition:color 0.3s;
+}
+.nav-links a:hover{color:var(--lime);}
+.nav-right{display:flex;align-items:center;gap:20px;}
+.nav-badge{
+  background:var(--lime);color:var(--black);
+  font-size:9px;font-weight:500;letter-spacing:0.2em;text-transform:uppercase;
+  padding:6px 14px;
+  font-family:'Syne',sans-serif;
+}
+.nav-open{
+  display:flex;flex-direction:column;gap:5px;cursor:none;
+  width:28px;
+}
+.nav-open span{
+  height:1px;background:var(--white);
+  transition:transform 0.3s,opacity 0.3s;
+  display:block;
+}
+.nav-open:hover span:nth-child(1){transform:scaleX(0.6);transform-origin:left;}
+.nav-open:hover span:nth-child(3){transform:scaleX(0.4);transform-origin:left;}
+
+/* HERO */
+.hero{
+  min-height:100vh;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  position:relative;
+  overflow:hidden;
+  padding-top:68px;
+}
+.hero-left{
+  padding:80px 48px 80px;
+  display:flex;flex-direction:column;justify-content:flex-end;
+  position:relative;
+  background:var(--off-black);
+  border-right:1px solid rgba(200,255,0,0.1);
+}
+.hero-left::before{
+  content:'';
+  position:absolute;top:0;left:0;right:0;bottom:0;
+  background:radial-gradient(ellipse 80% 60% at 0% 100%,rgba(200,255,0,0.06),transparent);
+  pointer-events:none;
+}
+.hero-ticker{
+  position:absolute;top:80px;left:48px;right:48px;
+  display:flex;align-items:center;gap:12px;
+  opacity:0;animation:fadeUp 0.8s ease 0.3s forwards;
+}
+.ticker-dot{width:8px;height:8px;background:var(--lime);border-radius:50%;animation:pulse 2s ease infinite;}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:0.4;transform:scale(0.7);}}
+.ticker-text{font-size:10px;letter-spacing:0.25em;text-transform:uppercase;color:var(--lime);}
+
+.hero-category{
+  font-size:11px;letter-spacing:0.35em;text-transform:uppercase;
+  color:var(--grey);margin-bottom:20px;
+  opacity:0;animation:fadeUp 0.8s ease 0.5s forwards;
+}
+.hero-h1{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(72px,10vw,130px);
+  line-height:0.9;letter-spacing:0.02em;
+  color:var(--white);
+  margin-bottom:24px;
+  opacity:0;animation:fadeUp 1s ease 0.7s forwards;
+}
+.hero-h1 .accent{
+  color:var(--lime);
+  display:block;
+}
+.hero-sub{
+  font-size:14px;line-height:1.85;color:var(--grey);
+  max-width:380px;margin-bottom:48px;letter-spacing:0.03em;
+  opacity:0;animation:fadeUp 0.8s ease 0.9s forwards;
+}
+.hero-ctas{
+  display:flex;gap:16px;align-items:center;
+  opacity:0;animation:fadeUp 0.8s ease 1.1s forwards;
+}
+.btn-lime{
+  background:var(--lime);color:var(--black);
+  font-family:'Syne',sans-serif;font-size:11px;letter-spacing:0.2em;text-transform:uppercase;
+  padding:16px 36px;text-decoration:none;
+  position:relative;overflow:hidden;
+  transition:color 0.4s;display:inline-block;
+}
+.btn-lime::after{
+  content:'';position:absolute;inset:0;background:var(--white);
+  transform:scaleX(0);transform-origin:left;
+  transition:transform 0.4s cubic-bezier(.77,0,.18,1);
+}
+.btn-lime:hover::after{transform:scaleX(1);}
+.btn-lime span{position:relative;z-index:1;}
+.btn-ghost-w{
+  font-size:11px;letter-spacing:0.2em;text-transform:uppercase;
+  color:var(--grey);text-decoration:none;
+  border:1px solid var(--mid);padding:16px 36px;
+  transition:color 0.3s,border-color 0.3s;
+}
+.btn-ghost-w:hover{color:var(--white);border-color:var(--grey);}
+
+.hero-stats{
+  display:flex;gap:40px;margin-top:60px;
+  padding-top:40px;border-top:1px solid var(--graphite);
+  opacity:0;animation:fadeUp 0.8s ease 1.3s forwards;
+}
+.stat-item .num{
+  font-family:'Bebas Neue',sans-serif;font-size:40px;
+  color:var(--lime);letter-spacing:0.05em;display:block;line-height:1;
+}
+.stat-item .label{font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:var(--grey);margin-top:4px;}
+
+/* Hero right - product showcase */
+.hero-right{
+  position:relative;overflow:hidden;
+  background:var(--charcoal);
+  display:flex;flex-direction:column;
+}
+.hero-image-area{
+  flex:1;position:relative;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+  background:var(--graphite);
+  cursor:none;
+}
+.hero-img-placeholder{
+  width:100%;height:100%;min-height:500px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:16px;
+  background:
+    linear-gradient(135deg,rgba(200,255,0,0.04) 0%,transparent 60%),
+    var(--graphite);
+  position:relative;
+  transition:background 0.3s;
+}
+.hero-img-placeholder.has-image{background:transparent;}
+.hero-img-placeholder img.uploaded{
+  width:100%;height:100%;object-fit:cover;
+  position:absolute;inset:0;
+}
+.upload-overlay{
+  position:absolute;inset:0;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:12px;
+  background:rgba(10,10,10,0.5);
+  opacity:0;transition:opacity 0.3s;
+  z-index:5;
+}
+.hero-img-placeholder.has-image:hover .upload-overlay{opacity:1;}
+.hero-img-placeholder:not(.has-image) .upload-overlay{opacity:1;background:transparent;}
+.upload-icon{
+  width:64px;height:64px;border:1px dashed rgba(200,255,0,0.4);
+  border-radius:50%;display:flex;align-items:center;justify-content:center;
+  transition:border-color 0.3s;
+}
+.hero-img-placeholder:hover .upload-icon{border-color:var(--lime);}
+.upload-icon svg{opacity:0.5;transition:opacity 0.3s;}
+.hero-img-placeholder:hover .upload-icon svg{opacity:1;}
+.upload-text{font-size:10px;letter-spacing:0.25em;text-transform:uppercase;color:var(--grey);text-align:center;}
+.upload-input{position:absolute;inset:0;opacity:0;cursor:pointer;z-index:10;}
+
+.hero-product-info{
+  padding:28px 36px;border-top:1px solid rgba(200,255,0,0.1);
+  display:flex;align-items:center;justify-content:space-between;
+}
+.product-tag{
+  font-size:9px;letter-spacing:0.3em;text-transform:uppercase;color:var(--lime);
+}
+.product-label{
+  font-family:'Playfair Display',serif;font-style:italic;
+  font-size:20px;color:var(--white);margin-top:4px;
+}
+.hero-swipe{
+  display:flex;gap:8px;
+}
+.swipe-dot{
+  width:6px;height:6px;border-radius:50%;background:var(--mid);
+  transition:background 0.3s,width 0.3s;
+}
+.swipe-dot.active{background:var(--lime);width:20px;border-radius:3px;}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
+
+/* MARQUEE */
+.marquee-wrap{
+  border-top:1px solid var(--graphite);
+  border-bottom:1px solid var(--graphite);
+  padding:16px 0;overflow:hidden;
+  background:var(--off-black);
+  position:relative;
+}
+.marquee-track{display:flex;white-space:nowrap;animation:ticker 20s linear infinite;}
+.marquee-item{
+  display:inline-flex;align-items:center;gap:24px;padding:0 24px;
+  flex-shrink:0;
+}
+.marquee-item span{
+  font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:0.1em;
+  color:var(--white);
+}
+.marquee-item em{
+  font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:0.1em;
+  color:var(--lime);font-style:normal;
+}
+.marquee-slash{color:var(--mid);font-size:16px;margin:0 4px;}
+@keyframes ticker{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+/* CATEGORIES */
+.categories{padding:100px 48px;background:var(--black);}
+.section-head{
+  display:flex;align-items:flex-end;justify-content:space-between;
+  margin-bottom:64px;gap:40px;
+}
+.section-label{
+  font-size:10px;letter-spacing:0.35em;text-transform:uppercase;color:var(--lime);
+  margin-bottom:12px;display:flex;align-items:center;gap:10px;
+}
+.section-label::before{content:'';width:20px;height:1px;background:var(--lime);}
+.section-title{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(48px,6vw,80px);
+  line-height:0.9;letter-spacing:0.03em;color:var(--white);
+}
+.section-title em{
+  font-family:'Playfair Display',serif;
+  font-style:italic;color:var(--lime);
+  font-size:0.85em;
+}
+.section-link{
+  font-size:11px;letter-spacing:0.2em;text-transform:uppercase;
+  color:var(--grey);text-decoration:none;
+  display:flex;align-items:center;gap:8px;white-space:nowrap;
+  transition:color 0.3s,gap 0.3s;
+  flex-shrink:0;
+}
+.section-link:hover{color:var(--lime);gap:16px;}
+.section-link::after{content:'→';font-size:14px;}
+
+.cat-grid{
+  display:grid;
+  grid-template-columns:2fr 1fr 1fr;
+  grid-template-rows:auto;
+  gap:3px;
+}
+.cat-card{
+  position:relative;overflow:hidden;
+  background:var(--charcoal);
+  cursor:none;
+  group:true;
+}
+.cat-card.large{grid-row:span 2;}
+.cat-image-area{
+  width:100%;height:340px;
+  display:flex;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;
+  background:var(--graphite);
+}
+.cat-card.large .cat-image-area{height:700px;}
+.cat-img-placeholder{
+  width:100%;height:100%;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:10px;
+  transition:transform 0.6s cubic-bezier(.25,.46,.45,.94);
+  position:relative;
+}
+.cat-card:hover .cat-img-placeholder{transform:scale(1.04);}
+.cat-img-placeholder img.uploaded{
+  width:100%;height:100%;object-fit:cover;
+  position:absolute;inset:0;
+}
+.cat-upload-overlay{
+  position:absolute;inset:0;z-index:5;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+  background:rgba(10,10,10,0.3);
+  opacity:0;transition:opacity 0.3s;
+}
+.cat-card:hover .cat-upload-overlay{opacity:1;}
+.cat-img-placeholder:not(.has-image) .cat-upload-overlay{opacity:1;background:rgba(10,10,10,0.1);}
+.cat-upload-overlay svg{opacity:0.7;}
+.cat-upload-overlay span{font-size:9px;letter-spacing:0.25em;text-transform:uppercase;color:var(--grey);}
+.cat-upload-input{position:absolute;inset:0;opacity:0;cursor:pointer;z-index:10;}
+
+/* gradient overlay on card */
+.cat-gradient{
+  position:absolute;bottom:0;left:0;right:0;
+  height:60%;
+  background:linear-gradient(to top,rgba(10,10,10,0.9),transparent);
+  pointer-events:none;z-index:2;
+}
+.cat-info{
+  position:absolute;bottom:0;left:0;right:0;
+  padding:24px 28px;z-index:3;
+  transform:translateY(8px);transition:transform 0.4s ease;
+}
+.cat-card:hover .cat-info{transform:translateY(0);}
+.cat-info .tag{
+  font-size:9px;letter-spacing:0.3em;text-transform:uppercase;
+  color:var(--lime);margin-bottom:6px;display:block;
+}
+.cat-info .name{
+  font-family:'Bebas Neue',sans-serif;font-size:28px;
+  letter-spacing:0.05em;color:var(--white);display:block;margin-bottom:6px;
+}
+.cat-card.large .cat-info .name{font-size:44px;}
+.cat-info .desc{
+  font-size:12px;color:rgba(250,250,250,0.6);letter-spacing:0.04em;
+  opacity:0;transform:translateY(6px);
+  transition:opacity 0.4s ease 0.1s,transform 0.4s ease 0.1s;
+}
+.cat-card:hover .cat-info .desc{opacity:1;transform:translateY(0);}
+.cat-arrow{
+  position:absolute;top:20px;right:20px;
+  width:36px;height:36px;border:1px solid rgba(200,255,0,0.3);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--lime);z-index:3;
+  opacity:0;transition:opacity 0.3s;
+}
+.cat-card:hover .cat-arrow{opacity:1;}
+
+/* FEATURED PRODUCTS */
+.products{padding:100px 48px;background:var(--off-black);}
+.products-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:3px;
+  margin-top:64px;
+}
+.prod-card{
+  background:var(--charcoal);position:relative;
+  overflow:hidden;cursor:none;
+}
+.prod-image{
+  width:100%;height:360px;
+  background:var(--graphite);
+  position:relative;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+}
+.prod-image img.uploaded{
+  width:100%;height:100%;object-fit:cover;
+  position:absolute;inset:0;
+  transition:transform 0.6s cubic-bezier(.25,.46,.45,.94);
+}
+.prod-card:hover .prod-image img.uploaded{transform:scale(1.06);}
+.prod-upload-zone{
+  width:100%;height:100%;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+  position:relative;
+}
+.prod-upload-zone .up-overlay{
+  position:absolute;inset:0;z-index:5;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+  opacity:0;transition:opacity 0.3s;
+  background:rgba(10,10,10,0.5);
+}
+.prod-image.has-image:hover .up-overlay{opacity:1;}
+.prod-image:not(.has-image) .up-overlay{opacity:1;background:transparent;}
+.prod-image input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;z-index:10;}
+
+.prod-badge{
+  position:absolute;top:14px;left:14px;z-index:4;
+  font-size:9px;letter-spacing:0.2em;text-transform:uppercase;
+  background:var(--lime);color:var(--black);
+  padding:5px 10px;
+}
+.prod-wishlist{
+  position:absolute;top:14px;right:14px;z-index:4;
+  width:32px;height:32px;
+  border:1px solid rgba(250,250,250,0.2);
+  background:rgba(10,10,10,0.5);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--white);
+  opacity:0;transition:opacity 0.3s;cursor:none;
+  font-size:14px;
+}
+.prod-card:hover .prod-wishlist{opacity:1;}
+.prod-wishlist:hover{background:var(--red);border-color:var(--red);}
+
+.prod-info{padding:20px 22px 24px;}
+.prod-info .prod-cat{font-size:9px;letter-spacing:0.25em;text-transform:uppercase;color:var(--lime);margin-bottom:8px;}
+.prod-info .prod-name{
+  font-family:'Playfair Display',serif;font-size:17px;
+  color:var(--white);margin-bottom:4px;line-height:1.35;
+}
+.prod-info .prod-desc{font-size:11px;color:var(--grey);letter-spacing:0.03em;margin-bottom:16px;line-height:1.7;}
+.prod-footer{
+  display:flex;align-items:center;justify-content:space-between;
+  padding-top:16px;border-top:1px solid var(--graphite);
+}
+.prod-price{
+  font-family:'Bebas Neue',sans-serif;font-size:22px;
+  color:var(--white);letter-spacing:0.05em;
+}
+.prod-price.thrift{color:var(--lime);}
+.prod-add{
+  font-size:9px;letter-spacing:0.2em;text-transform:uppercase;
+  background:transparent;border:1px solid var(--mid);
+  color:var(--grey);padding:8px 16px;cursor:none;
+  transition:all 0.3s;
+}
+.prod-add:hover{background:var(--lime);border-color:var(--lime);color:var(--black);}
+
+/* Edit product modal overlay */
+.prod-edit-btn{
+  position:absolute;bottom:14px;right:14px;z-index:6;
+  font-size:9px;letter-spacing:0.2em;text-transform:uppercase;
+  background:rgba(10,10,10,0.8);border:1px solid var(--mid);
+  color:var(--grey);padding:6px 12px;cursor:pointer;
+  opacity:0;transition:opacity 0.3s;
+  font-family:'Syne',sans-serif;
+}
+.prod-card:hover .prod-edit-btn{opacity:1;}
+.prod-edit-btn:hover{background:var(--lime);border-color:var(--lime);color:var(--black);}
+
+/* MODAL */
+.modal-overlay{
+  position:fixed;inset:0;background:rgba(0,0,0,0.85);
+  z-index:500;display:none;align-items:center;justify-content:center;
+  backdrop-filter:blur(8px);
+}
+.modal-overlay.open{display:flex;}
+.modal{
+  background:var(--charcoal);border:1px solid var(--graphite);
+  width:90%;max-width:560px;padding:48px;
+  position:relative;
+  animation:modalIn 0.4s cubic-bezier(.25,.46,.45,.94);
+}
+@keyframes modalIn{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+.modal-close{
+  position:absolute;top:20px;right:20px;
+  background:none;border:none;color:var(--grey);font-size:20px;cursor:pointer;
+  width:36px;height:36px;display:flex;align-items:center;justify-content:center;
+  transition:color 0.3s;
+}
+.modal-close:hover{color:var(--lime);}
+.modal h3{
+  font-family:'Bebas Neue',sans-serif;font-size:32px;letter-spacing:0.05em;
+  color:var(--white);margin-bottom:6px;
+}
+.modal p{font-size:12px;color:var(--grey);margin-bottom:32px;letter-spacing:0.03em;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;}
+.form-group{display:flex;flex-direction:column;gap:8px;margin-bottom:16px;}
+.form-group label{font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:var(--lime);}
+.form-group input,.form-group select,.form-group textarea{
+  background:var(--graphite);border:1px solid var(--mid);
+  color:var(--white);padding:12px 16px;font-family:'Syne',sans-serif;font-size:13px;
+  outline:none;transition:border-color 0.3s;
+  resize:none;
+}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--lime);}
+.form-group select option{background:var(--charcoal);}
+.form-image-upload{
+  border:1px dashed var(--mid);padding:32px;
+  display:flex;flex-direction:column;align-items:center;gap:12px;
+  position:relative;cursor:pointer;transition:border-color 0.3s;
+  margin-bottom:16px;
+}
+.form-image-upload:hover{border-color:var(--lime);}
+.form-image-upload input{position:absolute;inset:0;opacity:0;cursor:pointer;}
+.form-image-upload span{font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:var(--grey);text-align:center;}
+.form-image-upload small{font-size:10px;color:var(--mid);}
+.form-image-preview{width:100%;height:120px;object-fit:cover;display:none;margin-top:8px;}
+.btn-submit{
+  background:var(--lime);color:var(--black);
+  border:none;padding:16px 40px;
+  font-family:'Syne',sans-serif;font-size:11px;letter-spacing:0.2em;text-transform:uppercase;
+  cursor:pointer;width:100%;margin-top:8px;
+  transition:background 0.3s;
+}
+.btn-submit:hover{background:var(--white);}
+
+/* WHY */
+.why{
+  padding:100px 48px;background:var(--black);
+  display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;
+}
+.why-left .section-label{margin-bottom:12px;}
+.why-left h2{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(52px,7vw,96px);line-height:0.9;
+  letter-spacing:0.02em;color:var(--white);margin-bottom:32px;
+}
+.why-left h2 em{
+  font-family:'Playfair Display',serif;
+  font-style:italic;color:var(--lime);font-size:0.9em;
+  display:block;
+}
+.why-left p{font-size:14px;line-height:1.9;color:var(--grey);max-width:400px;letter-spacing:0.03em;}
+.why-right{}
+.why-list{display:flex;flex-direction:column;gap:0;}
+.why-item{
+  padding:28px 0;border-bottom:1px solid var(--graphite);
+  display:flex;align-items:flex-start;gap:24px;
+  cursor:none;
+  transition:padding-left 0.3s;
+}
+.why-item:hover{padding-left:8px;}
+.why-item:first-child{border-top:1px solid var(--graphite);}
+.why-num{
+  font-family:'Bebas Neue',sans-serif;font-size:36px;color:var(--graphite);
+  flex-shrink:0;line-height:1;transition:color 0.3s;
+}
+.why-item:hover .why-num{color:var(--lime);}
+.why-text h4{
+  font-family:'Playfair Display',serif;font-size:18px;
+  color:var(--white);margin-bottom:8px;font-style:italic;
+}
+.why-text p{font-size:12px;line-height:1.8;color:var(--grey);letter-spacing:0.03em;}
+
+/* TESTIMONIAL */
+.testimony{
+  padding:100px 48px;background:var(--lime);
+  position:relative;overflow:hidden;
+}
+.testimony::before{
+  content:'★';
+  position:absolute;right:-40px;top:50%;transform:translateY(-50%);
+  font-size:400px;color:rgba(0,0,0,0.06);line-height:1;pointer-events:none;
+}
+.test-inner{max-width:800px;margin:0 auto;text-align:center;}
+.test-rating{
+  font-family:'Bebas Neue',sans-serif;font-size:72px;color:var(--black);
+  line-height:1;display:block;margin-bottom:4px;
+}
+.test-stars{font-size:24px;color:var(--black);letter-spacing:4px;margin-bottom:32px;}
+.test-quote{
+  font-family:'Playfair Display',serif;font-style:italic;
+  font-size:clamp(24px,3.5vw,40px);line-height:1.45;
+  color:var(--black);margin-bottom:32px;
+}
+.test-meta{font-size:11px;letter-spacing:0.25em;text-transform:uppercase;color:rgba(0,0,0,0.5);}
+
+/* LOCATION */
+.location{
+  padding:100px 48px;background:var(--off-black);
+  display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;
+}
+.loc-left{}
+.loc-map{
+  background:var(--charcoal);border:1px solid var(--graphite);
+  aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;
+}
+.loc-map::before{
+  content:'';position:absolute;inset:0;
+  background:
+    linear-gradient(rgba(200,255,0,0.04) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(200,255,0,0.04) 1px,transparent 1px);
+  background-size:40px 40px;
+}
+.loc-pin{
+  width:48px;height:48px;background:var(--lime);border-radius:50% 50% 50% 0;
+  transform:rotate(-45deg);position:relative;
+  box-shadow:0 0 0 8px rgba(200,255,0,0.2);
+  animation:pinPulse 2s ease infinite;
+}
+@keyframes pinPulse{0%,100%{box-shadow:0 0 0 8px rgba(200,255,0,0.15);}50%{box-shadow:0 0 0 16px rgba(200,255,0,0.05);}}
+.loc-pin::after{
+  content:'';position:absolute;inset:0;border-radius:50%;
+  background:var(--black);margin:10px;transform:rotate(45deg);
+}
+.loc-info{margin-top:40px;}
+.loc-info h2{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(44px,6vw,72px);line-height:0.9;
+  letter-spacing:0.02em;color:var(--white);margin-bottom:40px;
+}
+.loc-info h2 em{
+  font-family:'Playfair Display',serif;font-style:italic;
+  color:var(--lime);display:block;font-size:0.85em;
+}
+.loc-details{display:flex;flex-direction:column;gap:0;}
+.loc-row{
+  display:flex;align-items:flex-start;gap:20px;
+  padding:20px 0;border-bottom:1px solid var(--graphite);
+}
+.loc-row:first-child{border-top:1px solid var(--graphite);}
+.loc-icon{
+  width:36px;height:36px;border:1px solid rgba(200,255,0,0.3);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.loc-row-text .l{font-size:9px;letter-spacing:0.25em;text-transform:uppercase;color:var(--lime);display:block;margin-bottom:4px;}
+.loc-row-text .v{font-size:13px;color:var(--white);letter-spacing:0.03em;line-height:1.5;}
+
+/* CTA STRIP */
+.cta-strip{
+  background:var(--black);
+  border-top:1px solid var(--graphite);
+  border-bottom:1px solid var(--graphite);
+  padding:80px 48px;text-align:center;
+  position:relative;overflow:hidden;
+}
+.cta-strip::before{
+  content:'NOWEL';
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  font-family:'Bebas Neue',sans-serif;font-size:220px;
+  color:var(--white);opacity:0.025;white-space:nowrap;pointer-events:none;
+}
+.cta-strip h2{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(52px,8vw,110px);line-height:0.9;letter-spacing:0.02em;
+  color:var(--white);margin-bottom:24px;position:relative;
+}
+.cta-strip h2 span{color:var(--lime);}
+.cta-strip p{font-size:14px;color:var(--grey);max-width:440px;margin:0 auto 48px;line-height:1.85;letter-spacing:0.03em;}
+.cta-row{display:flex;gap:16px;justify-content:center;align-items:center;flex-wrap:wrap;}
+.btn-xl{
+  font-family:'Syne',sans-serif;font-size:12px;letter-spacing:0.2em;text-transform:uppercase;
+  background:var(--lime);color:var(--black);
+  padding:20px 56px;text-decoration:none;
+  position:relative;overflow:hidden;
+  transition:color 0.4s;display:inline-block;
+}
+.btn-xl::after{content:'';position:absolute;inset:0;background:var(--white);transform:scaleX(0);transform-origin:left;transition:transform 0.4s cubic-bezier(.77,0,.18,1);}
+.btn-xl:hover::after{transform:scaleX(1);}
+.btn-xl span{position:relative;z-index:1;}
+.btn-xl-ghost{
+  font-size:12px;letter-spacing:0.2em;text-transform:uppercase;
+  color:var(--white);text-decoration:none;
+  border:1px solid var(--graphite);padding:20px 56px;
+  transition:border-color 0.3s,color 0.3s;
+}
+.btn-xl-ghost:hover{border-color:var(--lime);color:var(--lime);}
+
+/* FOOTER */
+footer{
+  background:var(--off-black);padding:80px 48px 36px;
+  border-top:1px solid var(--graphite);
+}
+.footer-top{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:60px;margin-bottom:64px;}
+.f-logo{
+  font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:0.1em;
+  color:var(--white);display:block;margin-bottom:16px;
+}
+.f-logo span{color:var(--lime);}
+.f-desc{font-size:13px;line-height:1.85;color:var(--grey);margin-bottom:28px;letter-spacing:0.03em;}
+.f-socials{display:flex;gap:10px;}
+.f-social{
+  width:38px;height:38px;border:1px solid var(--graphite);
+  display:flex;align-items:center;justify-content:center;
+  font-size:11px;color:var(--grey);text-decoration:none;
+  transition:border-color 0.3s,color 0.3s,background 0.3s;
+}
+.f-social:hover{border-color:var(--lime);color:var(--lime);}
+.f-col h4{font-size:10px;letter-spacing:0.25em;text-transform:uppercase;color:var(--lime);margin-bottom:24px;}
+.f-col ul{list-style:none;display:flex;flex-direction:column;gap:12px;}
+.f-col ul a{font-size:13px;color:var(--grey);text-decoration:none;letter-spacing:0.03em;transition:color 0.3s;}
+.f-col ul a:hover{color:var(--white);}
+.footer-bottom{
+  border-top:1px solid var(--graphite);padding-top:28px;
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;
+}
+.footer-bottom p{font-size:11px;color:var(--mid);letter-spacing:0.08em;}
+.footer-bottom a{font-size:11px;color:var(--mid);text-decoration:none;letter-spacing:0.08em;transition:color 0.3s;}
+.footer-bottom a:hover{color:var(--lime);}
+
+/* SCROLL REVEAL */
+.reveal{opacity:0;transform:translateY(32px);transition:opacity 0.85s ease,transform 0.85s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+.reveal-left{opacity:0;transform:translateX(-32px);transition:opacity 0.85s ease,transform 0.85s ease;}
+.reveal-left.visible{opacity:1;transform:translateX(0);}
+.reveal-right{opacity:0;transform:translateX(32px);transition:opacity 0.85s ease,transform 0.85s ease;}
+.reveal-right.visible{opacity:1;transform:translateX(0);}
+.d1{transition-delay:0.1s;}.d2{transition-delay:0.2s;}.d3{transition-delay:0.33s;}.d4{transition-delay:0.46s;}
+
+@media(max-width:960px){
+  nav{padding:0 20px;}
+  .nav-links{display:none;}
+  .hero{grid-template-columns:1fr;}
+  .hero-right{min-height:400px;}
+  .categories,.products,.why,.location{padding:64px 20px;}
+  .cat-grid{grid-template-columns:1fr;}.cat-card.large{grid-row:span 1;}
+  .cat-image-area,.cat-card.large .cat-image-area{height:300px;}
+  .products-grid{grid-template-columns:1fr 1fr;}
+  .why,.location{grid-template-columns:1fr;gap:48px;}
+  footer{padding:60px 20px 28px;}
+  .footer-top{grid-template-columns:1fr 1fr;gap:40px;}
+  .cta-strip{padding:60px 20px;}
+  .testimony{padding:64px 20px;}
+}
+</style>
+</head>
+<body>
+
+<div class="cur" id="cur"></div>
+<div class="cur-ring" id="curRing"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">HOUSE OF <span>NOWEL</span></a>
+  <ul class="nav-links">
+    <li><a href="#shop">Shop</a></li>
+    <li><a href="#thrift">Preloved</a></li>
+    <li><a href="#accessories">Accessories</a></li>
+    <li><a href="#location">Visit</a></li>
+  </ul>
+  <div class="nav-right">
+    <div class="nav-badge">Open 24hrs</div>
+    <div class="nav-open">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-ticker">
+      <div class="ticker-dot"></div>
+      <span class="ticker-text">Open 24 Hours · Lekki, Lagos · Shop Now</span>
+    </div>
+    <p class="hero-category">Ready-to-Wear · Preloved · Accessories</p>
+    <h1 class="hero-h1">
+      HOUSE<br>OF<br><span class="accent">NOWEL</span>
+    </h1>
+    <p class="hero-sub">Lagos fashion, reinvented. Ready-to-wear pieces, handpicked preloved finds, and statement accessories — all under one roof, 24 hours a day.</p>
+    <div class="hero-ctas">
+      <a href="#shop" class="btn-lime"><span>Shop Now</span></a>
+      <a href="#thrift" class="btn-ghost-w">Thrift Picks</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item"><span class="num">5.0</span><span class="label">Google Rating</span></div>
+      <div class="stat-item"><span class="num">24h</span><span class="label">Always Open</span></div>
+      <div class="stat-item"><span class="num">3</span><span class="label">Categories</span></div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-image-area">
+      <div class="hero-img-placeholder" id="heroImgArea">
+        <div class="upload-overlay">
+          <div class="upload-icon">
+            <img 
+            src="img/top.webp" 
+          alt="Luxury Icon"
+         />
+          </div>
+        </div>
+        <input type="file" accept="image/*" class="upload-input" onchange="handleHeroImage(event)"/>
+      </div>
+    </div>
+    <div class="hero-product-info">
+      <div>
+        <div class="product-tag">Featured Drop</div>
+        <div class="product-label">New Arrivals In</div>
+      </div>
+      <div class="hero-swipe">
+        <div class="swipe-dot active"></div>
+        <div class="swipe-dot"></div>
+        <div class="swipe-dot"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <div class="marquee-item"><span>Ready-to-Wear</span><span class="marquee-slash">/</span><em>New Drops</em></div>
+    <div class="marquee-item"><span>Preloved Finds</span><span class="marquee-slash">/</span><em>Thrift Gold</em></div>
+    <div class="marquee-item"><span>Accessories</span><span class="marquee-slash">/</span><em>Statement Pieces</em></div>
+    <div class="marquee-item"><span>Lekki</span><span class="marquee-slash">/</span><em>Lagos</em></div>
+    <div class="marquee-item"><span>Open 24 Hours</span><span class="marquee-slash">/</span><em>Always Available</em></div>
+    <div class="marquee-item"><span>5.0 Stars</span><span class="marquee-slash">/</span><em>Google Verified</em></div>
+    <div class="marquee-item"><span>Ready-to-Wear</span><span class="marquee-slash">/</span><em>New Drops</em></div>
+    <div class="marquee-item"><span>Preloved Finds</span><span class="marquee-slash">/</span><em>Thrift Gold</em></div>
+    <div class="marquee-item"><span>Accessories</span><span class="marquee-slash">/</span><em>Statement Pieces</em></div>
+    <div class="marquee-item"><span>Lekki</span><span class="marquee-slash">/</span><em>Lagos</em></div>
+    <div class="marquee-item"><span>Open 24 Hours</span><span class="marquee-slash">/</span><em>Always Available</em></div>
+    <div class="marquee-item"><span>5.0 Stars</span><span class="marquee-slash">/</span><em>Google Verified</em></div>
+  </div>
+</div>
+
+<!-- CATEGORIES -->
+<section class="categories" id="shop">
+  <div class="section-head reveal">
+    <div>
+      <div class="section-label"><span>Browse</span></div>
+      <div class="section-title">Shop by<br><em>Category</em></div>
+    </div>
+    <a href="#" class="section-link">View All</a>
+  </div>
+  <div class="cat-grid">
+    <!-- Large card -->
+    <div class="cat-card large reveal">
+      <div class="cat-image-area">
+        <div class="cat-img-placeholder" id="cat1">
+          <div class="cat-upload-overlay">
+                    <img 
+            src="img/ig1.webp" 
+          alt="Luxury Icon"
+         />            
+          </div>
+          <input type="file" accept="image/*" class="cat-upload-input" onchange="handleCatImage(event,'cat1')"/>
+        </div>
+        <div class="cat-gradient"></div>
+        <div class="cat-info">
+          <span class="tag">Collection</span>
+          <span class="name">Ready<br>to Wear</span>
+          <span class="desc">Fresh styles, straight to your wardrobe</span>
+        </div>
+        <div class="cat-arrow">→</div>
+      </div>
+    </div>
+    <!-- Two small -->
+    <div class="cat-card reveal d1">
+      <div class="cat-image-area">
+        <div class="cat-img-placeholder" id="cat2">
+          <div class="cat-upload-overlay">
+             <img 
+            src="img/img1.webp" 
+          alt="Luxury Icon"
+         />
+                        <span>Upload Image</span>
+          </div>
+          <input type="file" accept="image/*" class="cat-upload-input" onchange="handleCatImage(event,'cat2')"/>
+        </div>
+        <div class="cat-gradient"></div>
+        <div class="cat-info">
+          <span class="tag">Thrift</span>
+          <span class="name">Preloved</span>
+          <span class="desc">Handpicked gems, second chance style</span>
+        </div>
+        <div class="cat-arrow">→</div>
+      </div>
+    </div>
+    <div class="cat-card reveal d2">
+      <div class="cat-image-area">
+        <div class="cat-img-placeholder" id="cat3">
+          <div class="cat-upload-overlay">
+             <img 
+            src="img/img2.webp" 
+          alt="Luxury Icon"
+         />            <span>Upload Image</span>
+          </div>
+          <input type="file" accept="image/*" class="cat-upload-input" onchange="handleCatImage(event,'cat3')"/>
+        </div>
+        <div class="cat-gradient"></div>
+        <div class="cat-info">
+          <span class="tag">Accessories</span>
+          <span class="name">Extras</span>
+          <span class="desc">Bags, jewels & statement add-ons</span>
+        </div>
+        <div class="cat-arrow">→</div>
+      </div>
+    </div>
+    <!-- Bottom two -->
+    <div class="cat-card reveal d1">
+      <div class="cat-image-area">
+        <div class="cat-img-placeholder" id="cat4">
+          <div class="cat-upload-overlay">
+            <img 
+            src="img/img3.webp" 
+          alt="Luxury Icon"
+         />            <span>Upload Image</span>
+          </div>
+          <input type="file" accept="image/*" class="cat-upload-input" onchange="handleCatImage(event,'cat4')"/>
+        </div>
+        <div class="cat-gradient"></div>
+        <div class="cat-info">
+          <span class="tag">New In</span>
+          <span class="name">This Week</span>
+          <span class="desc">Freshest drops every week</span>
+        </div>
+        <div class="cat-arrow">→</div>
+      </div>
+    </div>
+    <div class="cat-card reveal d2">
+      <div class="cat-image-area">
+        <div class="cat-img-placeholder" id="cat5">
+          <div class="cat-upload-overlay">
+           <img 
+            src="img/img4.webp" 
+          alt="Luxury Icon"
+         />              <span>Upload Image</span>
+          </div>
+          <input type="file" accept="image/*" class="cat-upload-input" onchange="handleCatImage(event,'cat5')"/>
+        </div>
+        <div class="cat-gradient"></div>
+        <div class="cat-info">
+          <span class="tag">Lagos Style</span>
+          <span class="name">Bestsellers</span>
+          <span class="desc">What Lagos is buying right now</span>
+        </div>
+        <div class="cat-arrow">→</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="products" id="thrift">
+  <div class="section-head reveal">
+    <div>
+      <div class="section-label"><span>Handpicked</span></div>
+      <div class="section-title">Featured<br><em>Products</em></div>
+    </div>
+    <button class="section-link" onclick="openModal()" style="background:none;border:none;cursor:pointer;">+ Add Product</button>
+  </div>
+
+  <div class="products-grid" id="productsGrid">
+    <!-- Product 1 -->
+    <div class="prod-card reveal">
+      <div class="prod-image" id="pimg1">
+        <div class="prod-upload-zone">
+          <div class="up-overlay">
+             <img 
+            src="img/ig2.webp" 
+          alt="Luxury Icon"
+         />            <span style="font-size:9px;letter-spacing:0.2em;text-transform:uppercase;color:#888;">Upload</span>
+          </div>
+        </div>
+        <input type="file" accept="image/*" onchange="handleProdImage(event,'pimg1')"/>
+        <div class="prod-badge">New</div>
+        <div class="prod-wishlist">♡</div>
+      </div>
+      <button class="prod-edit-btn" onclick="openEditModal(this.closest('.prod-card'))">Edit Details</button>
+      <div class="prod-info">
+        <div class="prod-cat">Ready-to-Wear</div>
+        <div class="prod-name">Lagos Street Coord Set</div>
+        <div class="prod-desc">Breathable two-piece · Available in 3 colours</div>
+        <div class="prod-footer">
+          <div class="prod-price">₦18,500</div>
+          <button class="prod-add">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+    <!-- Product 2 -->
+    <div class="prod-card reveal d1">
+      <div class="prod-image" id="pimg2">
+        <div class="prod-upload-zone">
+          <div class="up-overlay">
+             <img 
+            src="img/ig3.webp" 
+          alt="Luxury Icon"
+         />            <span style="font-size:9px;letter-spacing:0.2em;text-transform:uppercase;color:#888;">Upload</span>
+          </div>
+        </div>
+        <input type="file" accept="image/*" onchange="handleProdImage(event,'pimg2')"/>
+        <div class="prod-badge" style="background:#FF2D2D;color:white;">Thrift</div>
+        <div class="prod-wishlist">♡</div>
+      </div>
+      <button class="prod-edit-btn" onclick="openEditModal(this.closest('.prod-card'))">Edit Details</button>
+      <div class="prod-info">
+        <div class="prod-cat">Preloved</div>
+        <div class="prod-name">Vintage Denim Jacket</div>
+        <div class="prod-desc">One-of-a-kind find · Size M · Excellent condition</div>
+        <div class="prod-footer">
+          <div class="prod-price thrift">₦7,500</div>
+          <button class="prod-add">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+    <!-- Product 3 -->
+    <div class="prod-card reveal d2">
+      <div class="prod-image" id="pimg3">
+        <div class="prod-upload-zone">
+          <div class="up-overlay">
+              <img 
+            src="img/ig4.webp" 
+          alt="Luxury Icon"
+         />            <span style="font-size:9px;letter-spacing:0.2em;text-transform:uppercase;color:#888;">Upload</span>
+          </div>
+        </div>
+        <input type="file" accept="image/*" onchange="handleProdImage(event,'pimg3')"/>
+        <div class="prod-badge">Accessories</div>
+        <div class="prod-wishlist">♡</div>
+      </div>
+      <button class="prod-edit-btn" onclick="openEditModal(this.closest('.prod-card'))">Edit Details</button>
+      <div class="prod-info">
+        <div class="prod-cat">Accessories</div>
+        <div class="prod-name">Statement Chain Bag</div>
+        <div class="prod-desc">Gold hardware · Faux leather · Lagos It-Bag</div>
+        <div class="prod-footer">
+          <div class="prod-price">₦12,000</div>
+          <button class="prod-add">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+    <!-- Product 4 -->
+    <div class="prod-card reveal d3">
+      <div class="prod-image" id="pimg4">
+        <div class="prod-upload-zone">
+          <div class="up-overlay">
+            <img 
+            src="img/ig1.webp" 
+          alt="Luxury Icon"
+         />
+            <span style="font-size:9px;letter-spacing:0.2em;text-transform:uppercase;color:#888;">Upload</span>
+          </div>
+        </div>
+        <input type="file" accept="image/*" onchange="handleProdImage(event,'pimg4')"/>
+        <div class="prod-badge" style="background:#FF2D2D;color:white;">Thrift</div>
+        <div class="prod-wishlist">♡</div>
+      </div>
+      <button class="prod-edit-btn" onclick="openEditModal(this.closest('.prod-card'))">Edit Details</button>
+      <div class="prod-info">
+        <div class="prod-cat">Preloved</div>
+        <div class="prod-name">Y2K Mini Skirt</div>
+        <div class="prod-desc">Plaid print · Size S/M · Bring the nostalgia</div>
+        <div class="prod-footer">
+          <div class="prod-price thrift">₦5,000</div>
+          <button class="prod-add">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ADD PRODUCT MODAL -->
+<div class="modal-overlay" id="productModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <h3>Add New Product</h3>
+    <p>Upload a product image and fill in the details below</p>
+
+    <div class="form-image-upload" id="modalImageArea">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#C8FF00" stroke-width="1.5" opacity="0.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+      <span>Click to upload product image</span>
+      <small>PNG, JPG · Max 5MB</small>
+      <img class="form-image-preview" id="modalPreview"/>
+      <input type="file" accept="image/*" onchange="handleModalImage(event)"/>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label>Product Name</label>
+        <input type="text" id="pName" placeholder="e.g. Ankara Wrap Dress"/>
+      </div>
+      <div class="form-group">
+        <label>Price (₦)</label>
+        <input type="text" id="pPrice" placeholder="e.g. 15,000"/>
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Category</label>
+      <select id="pCat">
+        <option value="Ready-to-Wear">Ready-to-Wear</option>
+        <option value="Preloved">Preloved / Thrift</option>
+        <option value="Accessories">Accessories</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Description</label>
+      <textarea id="pDesc" rows="2" placeholder="Short description of the item..."></textarea>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Badge Label</label>
+        <input type="text" id="pBadge" placeholder="e.g. New, Thrift, Sale"/>
+      </div>
+      <div class="form-group">
+        <label>Badge Colour</label>
+        <select id="pBadgeColor">
+          <option value="#C8FF00|#0A0A0A">Lime (Default)</option>
+          <option value="#FF2D2D|#FAFAFA">Red (Thrift)</option>
+          <option value="#FAFAFA|#0A0A0A">White</option>
+        </select>
+      </div>
+    </div>
+    <button class="btn-submit" onclick="addProduct()">Add to Store →</button>
+  </div>
+</div>
+
+<!-- WHY NOWEL -->
+<section class="why">
+  <div class="why-left reveal-left">
+    <div class="section-label"><span>The Nowel Way</span></div>
+    <h2>Style with<br><em>no rules</em></h2>
+    <p>We believe fashion shouldn't be gatekept. Whether it's fresh-off-the-rack or second-life gold, every piece at House of Nowel is chosen with love for the Lagos woman who refuses to blend in.</p>
+  </div>
+  <div class="why-right reveal-right">
+    <div class="why-list">
+      <div class="why-item">
+        <div class="why-num">01</div>
+        <div class="why-text">
+          <h4>Curated, Not Random</h4>
+          <p>Every item — new or preloved — passes through our quality eye before it hits the floor.</p>
+        </div>
+      </div>
+      <div class="why-item">
+        <div class="why-num">02</div>
+        <div class="why-text">
+          <h4>Thrift Without the Hustle</h4>
+          <p>No more endless market searches. We do the work so you can just show up and score.</p>
+        </div>
+      </div>
+      <div class="why-item">
+        <div class="why-num">03</div>
+        <div class="why-text">
+          <h4>Open When You Need Us</h4>
+          <p>3am fashion crisis? We're open. 24 hours, because great style doesn't clock out.</p>
+        </div>
+      </div>
+      <div class="why-item">
+        <div class="why-num">04</div>
+        <div class="why-text">
+          <h4>Fashion For All Budgets</h4>
+          <p>From investment pieces to thrift steals — there's something for every pocket at Nowel.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIAL -->
+<section class="testimony">
+  <div class="test-inner reveal">
+    <span class="test-rating">5.0</span>
+    <div class="test-stars">★★★★★</div>
+    <p class="test-quote">
+      "House of Nowel is different. The pieces are always unique, the preloved section feels like a treasure hunt, and the quality never disappoints. My go-to in Lagos, honestly."
+    </p>
+    <div class="test-meta">Google Review · Verified Customer · Lekki, Lagos</div>
+  </div>
+</section>
+
+<!-- LOCATION -->
+<section class="location" id="location">
+  <div class="loc-left reveal-left">
+    <div class="loc-map">
+      <div class="loc-pin"></div>
+    </div>
+  </div>
+  <div class="reveal-right">
+    <div class="loc-info">
+      <h2>Find Us<br><em>in Lekki</em></h2>
+      <div class="loc-details">
+        <div class="loc-row">
+          <div class="loc-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C8FF00" stroke-width="1.5"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+          </div>
+          <div class="loc-row-text">
+            <span class="l">Address</span>
+            <span class="v">25 Ugochukwu Orji St, Ologolo<br>Lekki Peninsula II, Lagos 101233</span>
+          </div>
+        </div>
+        <div class="loc-row">
+          <div class="loc-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C8FF00" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          </div>
+          <div class="loc-row-text">
+            <span class="l">Opening Hours</span>
+            <span class="v">Open 24 Hours · Every Day</span>
+          </div>
+        </div>
+        <div class="loc-row">
+          <div class="loc-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C8FF00" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 8.81 19.79 19.79 0 01.05 4.18 2 2 0 012 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 9.91a16 16 0 006.18 6.18l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+          </div>
+          <div class="loc-row-text">
+            <span class="l">Phone</span>
+            <span class="v"><a href="tel:07080241565" style="color:inherit;text-decoration:none;">0708 024 1565</a></span>
+          </div>
+        </div>
+        <div class="loc-row">
+          <div class="loc-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C8FF00" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+          </div>
+          <div class="loc-row-text">
+            <span class="l">Rating</span>
+            <span class="v">★★★★★ 5.0 · Google Verified</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA STRIP -->
+<section class="cta-strip">
+  <h2 class="reveal">YOUR STYLE<br><span>STARTS</span> HERE</h2>
+  <p class="reveal d1">Ready-to-wear, preloved treasures, and fashion accessories. Shop in store or call us — we're always open.</p>
+  <div class="cta-row reveal d2">
+    <a href="https://houseofnowel.taplink.ws/" target="_blank" class="btn-xl"><span>Shop Online</span></a>
+    <a href="tel:07080241565" class="btn-xl-ghost">Call 0708 024 1565</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <span class="f-logo">HOUSE OF <span>NOWEL</span></span>
+      <p class="f-desc">Ready-to-wear, preloved wears, and fashion accessories. Lagos' most stylish destination — open 24 hours.</p>
+      <div class="f-socials">
+        <a href="https://houseofnowel.taplink.ws/" target="_blank" class="f-social">W</a>
+        <a href="#" class="f-social">IG</a>
+        <a href="#" class="f-social">TK</a>
+        <a href="tel:07080241565" class="f-social">☏</a>
+      </div>
+    </div>
+    <div class="f-col">
+      <h4>Shop</h4>
+      <ul>
+        <li><a href="#">Ready-to-Wear</a></li>
+        <li><a href="#">Preloved / Thrift</a></li>
+        <li><a href="#">Accessories</a></li>
+        <li><a href="#">New Arrivals</a></li>
+        <li><a href="#">Bestsellers</a></li>
+      </ul>
+    </div>
+    <div class="f-col">
+      <h4>Info</h4>
+      <ul>
+        <li><a href="#">About Nowel</a></li>
+        <li><a href="#">Sizing Guide</a></li>
+        <li><a href="#">Returns Policy</a></li>
+        <li><a href="#">Wholesale Enquiries</a></li>
+      </ul>
+    </div>
+    <div class="f-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="tel:07080241565">0708 024 1565</a></li>
+        <li><a href="#">25 Ugochukwu Orji St</a></li>
+        <li><a href="#">Ologolo, Lekki · Lagos</a></li>
+        <li><a href="https://houseofnowel.taplink.ws/">taplink.ws/houseofnowel</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 House of Nowel. Lagos, Nigeria. All rights reserved.</p>
+    <a href="https://houseofnowel.taplink.ws/" target="_blank">houseofnowel.taplink.ws</a>
+  </div>
+</footer>
+
+<script>
+// CURSOR
+const cur = document.getElementById('cur');
+const ring = document.getElementById('curRing');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{
+  mx=e.clientX;my=e.clientY;
+  cur.style.transform=`translate(${mx-6}px,${my-6}px)`;
+});
+(function animateRing(){
+  rx+=(mx-rx-22)*0.1;ry+=(my-ry-22)*0.1;
+  ring.style.transform=`translate(${rx}px,${ry}px)`;
+  requestAnimationFrame(animateRing);
+})();
+
+// SCROLL REVEAL
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target);}});
+},{threshold:0.1});
+document.querySelectorAll('.reveal,.reveal-left,.reveal-right').forEach(el=>obs.observe(el));
+
+// IMAGE UPLOAD HANDLERS
+function handleHeroImage(e){
+  const file=e.target.files[0];if(!file)return;
+  const reader=new FileReader();
+  reader.onload=ev=>{
+    const area=document.getElementById('heroImgArea');
+    let img=area.querySelector('img.uploaded');
+    if(!img){img=document.createElement('img');img.className='uploaded';area.prepend(img);}
+    img.src=ev.target.result;
+    area.classList.add('has-image');
+  };reader.readAsDataURL(file);
+}
+
+function handleCatImage(e,id){
+  const file=e.target.files[0];if(!file)return;
+  const reader=new FileReader();
+  reader.onload=ev=>{
+    const area=document.getElementById(id);
+    let img=area.querySelector('img.uploaded');
+    if(!img){img=document.createElement('img');img.className='uploaded';area.prepend(img);}
+    img.src=ev.target.result;
+    area.classList.add('has-image');
+  };reader.readAsDataURL(file);
+}
+
+function handleProdImage(e,id){
+  const file=e.target.files[0];if(!file)return;
+  const reader=new FileReader();
+  reader.onload=ev=>{
+    const area=document.getElementById(id);
+    let img=area.querySelector('img.uploaded');
+    if(!img){img=document.createElement('img');img.className='uploaded';area.prepend(img);}
+    img.src=ev.target.result;
+    area.classList.add('has-image');
+  };reader.readAsDataURL(file);
+}
+
+// MODAL
+let modalImageData=null;
+function openModal(){document.getElementById('productModal').classList.add('open');}
+function closeModal(){document.getElementById('productModal').classList.remove('open');}
+document.getElementById('productModal').addEventListener('click',function(e){if(e.target===this)closeModal();});
+
+function handleModalImage(e){
+  const file=e.target.files[0];if(!file)return;
+  const reader=new FileReader();
+  reader.onload=ev=>{
+    modalImageData=ev.target.result;
+    const prev=document.getElementById('modalPreview');
+    prev.src=ev.target.result;prev.style.display='block';
+  };reader.readAsDataURL(file);
+}
+
+function addProduct(){
+  const name=document.getElementById('pName').value||'New Product';
+  const price=document.getElementById('pPrice').value||'0';
+  const cat=document.getElementById('pCat').value;
+  const desc=document.getElementById('pDesc').value||'';
+  const badge=document.getElementById('pBadge').value;
+  const badgeColors=document.getElementById('pBadgeColor').value.split('|');
+  const isThrift=cat==='Preloved';
+
+  const cardId='pimg'+(Date.now());
+  const card=document.createElement('div');
+  card.className='prod-card reveal';
+
+  const badgeHTML=badge?`<div class="prod-badge" style="background:${badgeColors[0]};color:${badgeColors[1]};">${badge}</div>`:'';
+
+  card.innerHTML=`
+    <div class="prod-image has-image" id="${cardId}">
+      ${modalImageData?`<img class="uploaded" src="${modalImageData}" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;"/>`:'<div class="prod-upload-zone"><div class="up-overlay"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C8FF00" stroke-width="1.5"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg></div></div>'}
+      <input type="file" accept="image/*" onchange="handleProdImage(event,'${cardId}')"/>
+      ${badgeHTML}
+      <div class="prod-wishlist">♡</div>
+    </div>
+    <button class="prod-edit-btn" onclick="openEditModal(this.closest('.prod-card'))">Edit Details</button>
+    <div class="prod-info">
+      <div class="prod-cat">${cat}</div>
+      <div class="prod-name">${name}</div>
+      <div class="prod-desc">${desc}</div>
+      <div class="prod-footer">
+        <div class="prod-price${isThrift?' thrift':''}">₦${price}</div>
+        <button class="prod-add">Add to Cart</button>
+      </div>
+    </div>
+  `;
+  document.getElementById('productsGrid').appendChild(card);
+  setTimeout(()=>card.classList.add('visible'),50);
+  closeModal();
+  // Reset form
+  document.getElementById('pName').value='';
+  document.getElementById('pPrice').value='';
+  document.getElementById('pDesc').value='';
+  document.getElementById('pBadge').value='';
+  document.getElementById('modalPreview').style.display='none';
+  modalImageData=null;
+}
+
+function openEditModal(card){
+  // Simple inline edit: prompt for new name & price
+  const nameEl=card.querySelector('.prod-name');
+  const priceEl=card.querySelector('.prod-price');
+  const descEl=card.querySelector('.prod-desc');
+  const newName=prompt('Product name:',nameEl.textContent);
+  if(newName!==null)nameEl.textContent=newName;
+  const newPrice=prompt('Price (numbers only):',priceEl.textContent.replace('₦','').replace(',',''));
+  if(newPrice!==null)priceEl.textContent='₦'+newPrice;
+  const newDesc=prompt('Description:',descEl.textContent);
+  if(newDesc!==null)descEl.textContent=newDesc;
+}
+
+// Wishlist toggle
+document.addEventListener('click',e=>{
+  if(e.target.classList.contains('prod-wishlist')){
+    e.target.textContent=e.target.textContent==='♡'?'♥':'♡';
+    e.target.style.color=e.target.textContent==='♥'?'#FF2D2D':'';
+    e.target.style.background=e.target.textContent==='♥'?'#FF2D2D':'rgba(10,10,10,0.5)';
+    e.target.style.borderColor=e.target.textContent==='♥'?'#FF2D2D':'rgba(250,250,250,0.2)';
+  }
+});
+</script>
+</body>
+</html>
